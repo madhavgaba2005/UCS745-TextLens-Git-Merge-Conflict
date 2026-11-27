@@ -1,5 +1,5 @@
 """
-TextLens - Command Line Text Analyzer
+TextLens - Command Line Text Analyzer (v2.0 - Merge Conflict Resolved)
 UCS 745 Cloud & DevOps Lab Project | Madhav Gaba (102316028)
 """
 import re
@@ -31,13 +31,27 @@ def reading_time(text: str, wpm: int = 200) -> float:
     return round(word_count(text) / wpm, 2)
 
 
-# Dispatcher: maps a command name to its analysis function
+# --- Quality Operations (feature/text-quality) ---
+def vowel_count(text: str) -> int:
+    return sum(1 for ch in text.lower() if ch in "aeiou")
+
+
+def longest_word(text: str) -> str:
+    words = re.findall(r"\b\w+\b", text)
+    if not words:
+        raise ValueError("Error: Text contains no words.")
+    return max(words, key=len)
+
+
+# Unified dispatcher combining insight and quality operations
 def analyze(command: str, text: str):
     if command == "words": return word_count(text)
     elif command == "chars": return char_count(text)
     elif command == "sentences": return sentence_count(text)
     elif command == "topword": return top_word(text)
     elif command == "readtime": return reading_time(text)
+    elif command == "vowels": return vowel_count(text)
+    elif command == "longest": return longest_word(text)
     raise ValueError(f"Unknown command: {command}")
 
 

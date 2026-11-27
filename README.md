@@ -17,3 +17,4 @@ python -m unittest -v
 ## Advanced Modules
 
 - Text Insights: most frequent word (`topword`), reading time (`readtime`)
+- Text Quality: vowel count (`vowels`), longest word (`longest`)
