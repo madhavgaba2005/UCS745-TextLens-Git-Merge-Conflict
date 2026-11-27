@@ -16,4 +16,4 @@ python -m unittest -v
 
 ## Advanced Modules
 
-- Status: none yet (planned on feature branches)
+- Text Quality: vowel count (`vowels`), longest word (`longest`)

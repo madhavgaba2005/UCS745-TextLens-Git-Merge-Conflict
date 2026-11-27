@@ -19,11 +19,25 @@ def sentence_count(text: str) -> int:
     return len([s for s in re.split(r"[.!?]+", text) if s.strip()])
 
 
+# --- Quality Operations (feature/text-quality) ---
+def vowel_count(text: str) -> int:
+    return sum(1 for ch in text.lower() if ch in "aeiou")
+
+
+def longest_word(text: str) -> str:
+    words = re.findall(r"\b\w+\b", text)
+    if not words:
+        raise ValueError("Error: Text contains no words.")
+    return max(words, key=len)
+
+
 # Dispatcher: maps a command name to its analysis function
 def analyze(command: str, text: str):
     if command == "words": return word_count(text)
     elif command == "chars": return char_count(text)
     elif command == "sentences": return sentence_count(text)
+    elif command == "vowels": return vowel_count(text)
+    elif command == "longest": return longest_word(text)
     raise ValueError(f"Unknown command: {command}")
 
 

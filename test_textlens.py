@@ -15,6 +15,12 @@ class TestCore(unittest.TestCase):
     def test_sentences(self):
         self.assertEqual(analyze("sentences", self.TEXT), 2)
 
+    def test_vowels(self):
+        self.assertEqual(analyze("vowels", "DevOps"), 2)
+
+    def test_longest(self):
+        self.assertEqual(analyze("longest", "git is awesome"), "awesome")
+
     def test_unknown(self):
         with self.assertRaises(ValueError):
             analyze("bogus", self.TEXT)
