@@ -15,6 +15,12 @@ class TestCore(unittest.TestCase):
     def test_sentences(self):
         self.assertEqual(analyze("sentences", self.TEXT), 2)
 
+    def test_top_word(self):
+        self.assertEqual(analyze("topword", "git push git pull"), "git")
+
+    def test_reading_time(self):
+        self.assertEqual(analyze("readtime", "word " * 100), 0.5)
+
     def test_unknown(self):
         with self.assertRaises(ValueError):
             analyze("bogus", self.TEXT)

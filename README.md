@@ -16,4 +16,4 @@ python -m unittest -v
 
 ## Advanced Modules
 
-- Status: none yet (planned on feature branches)
+- Text Insights: most frequent word (`topword`), reading time (`readtime`)

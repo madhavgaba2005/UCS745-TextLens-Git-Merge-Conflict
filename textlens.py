@@ -19,11 +19,25 @@ def sentence_count(text: str) -> int:
     return len([s for s in re.split(r"[.!?]+", text) if s.strip()])
 
 
+# --- Insight Operations (feature/text-insights) ---
+def top_word(text: str) -> str:
+    words = re.findall(r"\b\w+\b", text.lower())
+    if not words:
+        raise ValueError("Error: Text contains no words.")
+    return max(set(words), key=lambda w: (words.count(w), w))
+
+
+def reading_time(text: str, wpm: int = 200) -> float:
+    return round(word_count(text) / wpm, 2)
+
+
 # Dispatcher: maps a command name to its analysis function
 def analyze(command: str, text: str):
     if command == "words": return word_count(text)
     elif command == "chars": return char_count(text)
     elif command == "sentences": return sentence_count(text)
+    elif command == "topword": return top_word(text)
+    elif command == "readtime": return reading_time(text)
     raise ValueError(f"Unknown command: {command}")
 
 
